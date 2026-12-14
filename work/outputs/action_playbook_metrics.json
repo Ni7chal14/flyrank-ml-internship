@@ -1,0 +1,94 @@
+{
+  "task": "ML-10 content action playbook",
+  "target": "is_declining_label derived from trend_direction == 'down'",
+  "ranking_score_interpretation": "association with observed decline label; not future prediction",
+  "validation": {
+    "split": "client_grouped",
+    "train_rows": 23837,
+    "test_rows": 6163,
+    "train_clients": 25,
+    "test_clients": 7,
+    "client_overlap": 0,
+    "test_base_rate": 0.5109524582184002,
+    "precision_at_20": 0.7,
+    "precision_at_50": 0.72,
+    "average_precision": 0.5827783771123461
+  },
+  "queue_scoring_method": "5-fold GroupKFold out-of-fold scoring",
+  "model_feature_count": 43,
+  "model_features": [
+    "search_volume",
+    "competition",
+    "competition_level",
+    "cpc",
+    "content_type",
+    "main_intent",
+    "word_count",
+    "char_count",
+    "impressions_90d",
+    "clicks_90d",
+    "pageviews_90d",
+    "sessions_90d",
+    "users_90d",
+    "engaged_sessions_90d",
+    "ai_sessions_90d",
+    "scroll_events_90d",
+    "days_with_impressions",
+    "days_with_sessions",
+    "content_age_days",
+    "age_tier",
+    "age_tier_order",
+    "days_since_last_update",
+    "freshness_tier",
+    "word_count_tier",
+    "char_count_tier",
+    "ctr",
+    "avg_position",
+    "engagement_rate",
+    "scroll_rate",
+    "ai_traffic_pct",
+    "impression_tier",
+    "position_tier",
+    "has_search_volume",
+    "has_competition",
+    "has_competition_level",
+    "has_cpc",
+    "has_main_intent",
+    "has_word_count",
+    "has_char_count",
+    "has_word_count_tier",
+    "has_char_count_tier",
+    "has_scroll_rate",
+    "avg_position_no_data"
+  ],
+  "decay_summary": {
+    "not_labelled_declining": {
+      "count": 13738,
+      "median": 20.0,
+      "mean": 42.37254331052555
+    },
+    "labelled_declining": {
+      "count": 16262,
+      "median": 20.0,
+      "mean": 49.245787725986965
+    }
+  },
+  "queue_rows": 30000,
+  "archetype_counts": {
+    "visibility_diagnosis": 9530,
+    "decline_refresh_review": 8914,
+    "monitor_only": 6144,
+    "stale_content_review": 5412
+  },
+  "thresholds": {
+    "stale_days_q75": 104.0,
+    "impressions_q25": 81.0,
+    "impressions_median": 731.0
+  },
+  "limitations": [
+    "90-day feature windows may overlap label-generation windows",
+    "queue scores are generated using five-fold client-grouped out-of-fold predictions",
+    "only a limited number of client groups are available",
+    "reason-code thresholds are operational heuristics, not causal findings"
+  ]
+}
